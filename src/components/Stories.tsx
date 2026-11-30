@@ -9,7 +9,7 @@ const STORIES: Story[] = [
   {
     label: "Picture-in-Picture",
     title: "Keep watching while you work.",
-    body: "Pop any video into the native macOS Picture-in-Picture window. Or keep the player floating above everything else, so the tutorial stays right next to your code.",
+    body: "Pop any video into a Picture-in-Picture window that floats above everything else, so the tutorial stays right next to your code.",
     image: pipDesk,
     alt: "A developer at night with a code editor open and a small floating video in the corner of the screen",
     overlay: <PipFloat />,
@@ -17,7 +17,7 @@ const STORIES: Story[] = [
   {
     label: "Media keys",
     title: "The play key just works.",
-    body: "Play and pause from your keyboard, your AirPods or Control Center. Tubo shows up in Now Playing like any other Mac music app.",
+    body: "Play and pause from your keyboard or your headphones. On a Mac, Tubo shows up in Now Playing and Control Center like any other music app.",
     image: mediaKeys,
     alt: "A finger pressing the play and pause key on a laptop keyboard",
   },

@@ -7,9 +7,9 @@ const API = "https://api.resend.com";
 export type SaveResult = "added" | "skipped" | "failed" | "not-configured";
 
 // One Resend segment per list. Being in a segment IS the consent for that list:
-// "Tubo" = newsletter opt-in, the waitlists = "tell me when it's ready" for that platform.
+// "Tubo" = newsletter opt-in, the Windows waitlist = "tell me when it's ready".
+// Linux ships now, so a Linux download follows the macOS rules (newsletter only).
 function segmentFor(platform: Platform): string | undefined {
-  if (platform === "linux") return process.env.RESEND_TUBO_LINUX_SEGMENT_ID;
   if (platform === "windows") return process.env.RESEND_TUBO_WINDOWS_SEGMENT_ID;
   return process.env.RESEND_TUBO_SEGMENT_ID;
 }
@@ -35,8 +35,8 @@ function contactProperties({ platform, newsletter }: SubscribePayload) {
  * segments add up, and `unsubscribed` is overwritten (a fresh opt-in re-subscribes, by design).
  */
 export async function saveContact(input: SubscribePayload): Promise<SaveResult> {
-  // No checkbox on macOS = no consent: the email is not stored in any list.
-  if (input.platform === "macos" && !input.newsletter) return "skipped";
+  // No checkbox on a download = no consent: the email is not stored in any list.
+  if (input.platform !== "windows" && !input.newsletter) return "skipped";
   const segment = segmentFor(input.platform);
   const res = await resendPost("/contacts", {
     email: input.email,

@@ -4,9 +4,9 @@ import { SpotlightList } from "./SpotlightList";
 const DETAILS = [
   { title: "Liquid Glass", body: "Built for macOS 26 Tahoe. On older versions it falls back to a clean frosted look." },
   { title: "Full screen, in the window", body: "Fill the window instead of the whole display, and keep your other apps in reach." },
-  { title: "Always on top", body: "Pin the player above every other window while you work or chat." },
+  { title: "Always on top", body: "On macOS, pin the player above every other window while you work or chat." },
   { title: "Free, really", body: "No subscription, no trial, no sign-up. Download it and keep it." },
-  { title: "Native and light", body: "Swift and WebKit. No Electron, no extra runtime eating your battery." },
+  { title: "Native on the Mac", body: "Swift and WebKit on macOS, no Electron eating your battery. On Linux it runs on Chromium, so YouTube works as it should." },
   { title: "Nothing collected", body: "The app collects nothing: no tracking, no account. Your viewing stays between you and YouTube." },
 ] as const;
 

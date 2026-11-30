@@ -1,7 +1,9 @@
 import { DownloadButton } from "./DownloadButton";
 import { Requirements } from "./Requirements";
+import { ForPlatform } from "./ForPlatform";
 
-const MACOS_VERSIONS = ["Ventura", "Sonoma", "Sequoia", "Tahoe"] as const;
+// Server-rendered for every visitor (and crawler): both platforms Tubo runs on.
+const SYSTEMS = ["macOS Ventura", "macOS Sonoma", "macOS Sequoia", "macOS Tahoe", "Linux x86_64"] as const;
 
 export function Download() {
   return (
@@ -13,16 +15,18 @@ export function Download() {
           <span className="block font-serif font-normal italic text-accent">It&apos;s free.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-md text-lg text-muted">
-          Download the app, drag it to Applications, and open YouTube the way it
-          should feel on a Mac.
+          <ForPlatform
+            mac="Download the app, drag it to Applications, and open YouTube the way it should feel on a Mac."
+            linux="Download the AppImage, make it executable, and open YouTube in its own app on Linux."
+          />
         </p>
         <div className="mt-10 flex flex-col items-center gap-4">
           <DownloadButton location="cta" />
           <Requirements />
         </div>
         <ul className="mt-10 flex flex-wrap justify-center gap-2">
-          {MACOS_VERSIONS.map((v) => (
-            <li key={v} className="rounded-full border border-line px-3 py-1 text-xs text-muted">macOS {v}</li>
+          {SYSTEMS.map((v) => (
+            <li key={v} className="rounded-full border border-line px-3 py-1 text-xs text-muted">{v}</li>
           ))}
         </ul>
       </div>

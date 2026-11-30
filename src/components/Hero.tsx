@@ -1,5 +1,6 @@
 import { DownloadButton } from "./DownloadButton";
 import { Requirements } from "./Requirements";
+import { ForPlatform } from "./ForPlatform";
 import { HeroImage, HeroParallaxCopy } from "./HeroParallax";
 
 // Staggers the CSS hero-in animation via a custom property.
@@ -35,11 +36,14 @@ function HeroCopy() {
       <h1 className="mt-5 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl md:text-8xl">
         <RisingWords text="YouTube, at home" start={0.1} />
         <span className="block font-serif font-normal italic tracking-[-0.01em] text-accent">
-          <RisingWords text="on your Mac." start={0.34} />
+          <ForPlatform
+            mac={<RisingWords text="on your Mac." start={0.34} />}
+            linux={<RisingWords text="on Linux." start={0.34} />}
+          />
         </span>
       </h1>
       <p className="hero-in mx-auto mt-7 max-w-xl text-lg leading-relaxed text-muted" style={delay(0.6)}>
-        Tubo is a small, native app for YouTube and YouTube Music. Tabs like a
+        Tubo is a small<ForPlatform mac=", native" linux="" /> app for YouTube and YouTube Music. Tabs like a
         browser, Picture-in-Picture that just works, and a play key that finally
         does what you expect.
       </p>

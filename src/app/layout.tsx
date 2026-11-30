@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import { OpenPanelComponent } from "@openpanel/nextjs";
-import { APP_VERSION, AUTHOR, DOWNLOAD_URL, OPENPANEL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { APP_VERSION, AUTHOR, DOWNLOAD_URL, LINUX_DOWNLOAD_URL, OPENPANEL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { MotionProvider } from "@/components/MotionProvider";
 import { DownloadModalProvider } from "@/components/DownloadModal";
 import "./globals.css";
@@ -15,9 +15,9 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const TITLE = "Tubo — A native Mac app for YouTube | Tabs, PiP & Liquid Glass";
+const TITLE = "Tubo — A YouTube app for Mac and Linux | Tabs, PiP & media keys";
 const DESCRIPTION =
-  "Tubo is a free, native macOS app for watching YouTube and YouTube Music. Browser-style tabs, Picture-in-Picture, media keys and a Liquid Glass look on macOS Tahoe.";
+  "Tubo is a free desktop app for YouTube and YouTube Music on macOS and Linux. Browser-style tabs, Picture-in-Picture and media keys. Native Swift with Liquid Glass on the Mac, an AppImage on Linux.";
 const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "Tubo running on a MacBook" };
 
 export const metadata: Metadata = {
@@ -34,6 +34,11 @@ export const metadata: Metadata = {
     "youtube always on top mac",
     "liquid glass youtube",
     "macos youtube client",
+    "youtube app for linux",
+    "youtube desktop app linux",
+    "youtube music linux app",
+    "youtube appimage",
+    "youtube picture in picture linux",
   ],
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
@@ -67,14 +72,15 @@ const jsonLd = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
   softwareVersion: APP_VERSION,
-  downloadUrl: `${SITE_URL}${DOWNLOAD_URL}`,
+  downloadUrl: [`${SITE_URL}${DOWNLOAD_URL}`, LINUX_DOWNLOAD_URL],
   screenshot: `${SITE_URL}${OG_IMAGE.url}`,
   featureList: [
     "Browser-style tabs for YouTube and YouTube Music",
-    "Native Picture-in-Picture",
+    "Picture-in-Picture",
     "Media keys and Now Playing",
     "Liquid Glass design on macOS Tahoe",
-    "Always-on-top floating window",
+    "Always-on-top floating window on macOS",
+    "Linux AppImage for x86_64",
   ],
 };
 

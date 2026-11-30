@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Tubo",
-  description: "Privacy Policy for Tubo, the native YouTube player for macOS.",
+  description: "Privacy Policy for Tubo, the YouTube app for macOS and Linux.",
   // Own canonical, otherwise it inherits "/" from the layout and Google skips this page.
   alternates: { canonical: "/privacy" },
 };
@@ -12,14 +12,15 @@ export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white px-6 py-20 max-w-3xl mx-auto">
       <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-      <p className="text-neutral-400 mb-12">Last updated: November 25, 2026</p>
+      <p className="text-neutral-400 mb-12">Last updated: November 30, 2026</p>
 
       <div className="space-y-8 text-neutral-300 leading-relaxed">
         <section>
           <h2 className="text-xl font-semibold text-white mb-3">Overview</h2>
           <p>
-            Tubo is a native macOS application that provides a browser-like
-            wrapper for YouTube using Apple&apos;s WKWebView. Your privacy is
+            Tubo is a desktop application that provides a browser-like
+            wrapper for YouTube: on macOS it uses Apple&apos;s WKWebView, on
+            Linux it uses Chromium (Electron). Your privacy is
             important to us. This policy explains what data the Tubo app collects
             (or rather, does not collect), and the anonymous statistics this
             website uses.
@@ -134,7 +135,8 @@ export default function PrivacyPage() {
           </h2>
           <p>
             Tubo stores your tab state and preferences locally on your device
-            using macOS UserDefaults. This data never leaves your computer and
+            (macOS UserDefaults, or a small file in your Linux config folder).
+            This data never leaves your computer and
             is not accessible to us or any third party.
           </p>
         </section>
