@@ -58,6 +58,7 @@ function Controls() {
         <svg viewBox="0 0 24 24" className="size-3.5 fill-current"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
       </span>
       <Icon d="M13 6v12l8-6zM3 6v12l8-6z" />
+      <Icon d="M7 10v12h10.5a2 2 0 0 0 1.92-1.44l2.33-8A2 2 0 0 0 19.83 10H14l1-4.12A3.13 3.13 0 0 0 12 2L8.55 8.89A2 2 0 0 1 6.76 10z" />
     </div>
   );
 }

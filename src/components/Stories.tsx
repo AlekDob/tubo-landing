@@ -19,7 +19,7 @@ const STORIES: Story[] = [
   {
     label: "Mini player",
     title: "Shrink it down, keep it playing.",
-    body: "Turn Tubo into a small player that stays on top of your other windows. Keep the video, or switch to a slim bar with the song, the cover and a play button. One click brings the full window back.",
+    body: "Turn Tubo into a small player that stays on top of your other windows. Keep the video, or switch to a slim bar with the song and its cover. Play, skip, like or dislike without leaving what you are doing. One click brings the full window back.",
     image: kitchenMini,
     alt: "A person cooking in a warm, dimly lit kitchen at night, with a laptop open on the counter",
     overlay: <MiniBarFloat />,
@@ -27,7 +27,7 @@ const STORIES: Story[] = [
   {
     label: "Media keys",
     title: "The play key just works.",
-    body: "Play and pause from your keyboard or your headphones. On a Mac, Tubo shows up in Now Playing and Control Center like any other music app.",
+    body: "Play and pause from your keyboard or your headphones. On a Mac, Tubo shows up in Now Playing and Control Center, and puts a small player in the menu bar. On Linux it shows up in your desktop's media controls, like the Omarchy top bar.",
     image: mediaKeys,
     alt: "A finger pressing the play and pause key on a laptop keyboard",
   },

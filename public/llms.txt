@@ -12,8 +12,8 @@
 
 - Tabs for YouTube and YouTube Music, remembered between launches; rename and color them.
 - Picture-in-Picture for any video.
-- Mini player: the window shrinks into a small player that stays on top, with the video or as a slim audio-only bar (cover, title, play, seekable progress).
-- Play and pause with keyboard media keys; on macOS Tubo appears in Now Playing and Control Center.
+- Mini player: the window shrinks into a small player that stays on top, with the video or as a slim audio-only bar (cover, title, play, like and dislike, seekable progress).
+- Play and pause with keyboard media keys; on macOS Tubo appears in Now Playing and Control Center and adds a player to the menu bar; on Linux it shows in the desktop media controls (MPRIS), such as the Omarchy bar.
 - Always-on-top player window (macOS).
 - Only YouTube and Google sign-in open inside Tubo; other links open in your browser.
 - Free: no subscription, no account, no tracking in the app.

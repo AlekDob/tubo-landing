@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     "youtube appimage",
     "youtube mini player",
     "youtube music mini player",
+    "youtube music menu bar",
     "youtube picture in picture linux",
   ],
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
@@ -79,8 +80,8 @@ const jsonLd = {
   featureList: [
     "Browser-style tabs for YouTube and YouTube Music",
     "Picture-in-Picture",
-    "Mini player with an audio-only mode",
-    "Media keys and Now Playing",
+    "Mini player with an audio-only mode, like and dislike",
+    "Media keys, Now Playing and a menu bar player",
     "Liquid Glass design on macOS Tahoe",
     "Always-on-top floating window on macOS",
     "Linux AppImage for x86_64",
