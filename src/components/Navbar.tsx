@@ -3,7 +3,6 @@ import { Wordmark } from "./Logo";
 
 const NAV_LINKS = [
   { href: "#features", label: "Features" },
-  { href: "#download", label: "Download" },
 ] as const;
 
 // Server component: the "solid on scroll" effect is a CSS scroll timeline (.nav-shell).

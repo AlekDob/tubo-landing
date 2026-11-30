@@ -1,5 +1,5 @@
-import { REQUIREMENTS } from "@/lib/site";
 import { DownloadButton } from "./DownloadButton";
+import { Requirements } from "./Requirements";
 import { HeroImage, HeroParallaxCopy } from "./HeroParallax";
 
 // Staggers the CSS hero-in animation via a custom property.
@@ -56,7 +56,7 @@ function HeroActions() {
           See what it does
         </a>
       </div>
-      <p className="text-xs text-faint">{REQUIREMENTS}</p>
+      <Requirements />
     </div>
   );
 }

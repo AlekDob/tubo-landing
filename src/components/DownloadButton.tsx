@@ -1,6 +1,7 @@
 "use client";
 
 import { DOWNLOAD_URL } from "@/lib/site";
+import { usePlatform } from "@/lib/platform";
 import { Magnetic } from "./Magnetic";
 import { useOpenDownloadModal } from "./DownloadModal";
 
@@ -15,16 +16,23 @@ export const DOWNLOAD_BUTTON_CLASS =
 
 export type DownloadLocation = "navbar" | "hero" | "cta";
 
+const LABEL = {
+  macos: "Download for macOS",
+  linux: "Download for Linux",
+  windows: "Get Tubo for Windows",
+} as const;
+
 // Every download CTA opens the same modal (email first, download right after).
 // It stays a real <a href download>: without JS the DMG still downloads directly.
 // data-track/data-location are read by OpenPanel's trackAttributes: event `download_click`
 // with { location } fires with no client JS of our own.
-export function DownloadButton({ size = "lg", label = "Download for macOS", location }: {
+export function DownloadButton({ size = "lg", label, location }: {
   size?: keyof typeof SIZES;
   label?: string;
   location: DownloadLocation;
 }) {
   const openModal = useOpenDownloadModal();
+  const platform = usePlatform();
   const link = (
     <a
       href={DOWNLOAD_URL}
@@ -40,7 +48,7 @@ export function DownloadButton({ size = "lg", label = "Download for macOS", loca
     >
       <span aria-hidden className="btn-sheen" />
       <ArrowDownIcon />
-      {label}
+      {label ?? LABEL[platform]}
     </a>
   );
   // Small navbar button stays still: a moving target in a sticky bar feels jittery.

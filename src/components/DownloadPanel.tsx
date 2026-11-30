@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useOpenPanel } from "@openpanel/nextjs";
 import { DOWNLOAD_URL, LINUX_DOWNLOAD_URL } from "@/lib/site";
+import { detectPlatform } from "@/lib/platform";
 import type { Platform, SubscribePayload } from "@/lib/subscribe";
 import { ArrowDownIcon, DOWNLOAD_BUTTON_CLASS } from "./DownloadButton";
 
@@ -31,14 +32,6 @@ const OPTIONS: Array<{ value: Platform; label: string; soon?: boolean }> = [
 
 const INPUT_CLASS =
   "h-12 w-full rounded-xl border border-line bg-background px-4 text-[15px] text-foreground placeholder:text-faint transition focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
-
-// Visitors land on their own platform: the Linux build, or the Windows waitlist.
-function detectPlatform(): Platform {
-  const ua = navigator.userAgent;
-  if (ua.includes("Windows")) return "windows";
-  if (ua.includes("Linux") && !ua.includes("Android")) return "linux";
-  return "macos";
-}
 
 // keepalive: the request survives even if the page navigates away right after.
 async function postSubscribe(payload: SubscribePayload): Promise<boolean> {

@@ -1,5 +1,5 @@
-import { REQUIREMENTS } from "@/lib/site";
 import { DownloadButton } from "./DownloadButton";
+import { Requirements } from "./Requirements";
 
 const MACOS_VERSIONS = ["Ventura", "Sonoma", "Sequoia", "Tahoe"] as const;
 
@@ -18,7 +18,7 @@ export function Download() {
         </p>
         <div className="mt-10 flex flex-col items-center gap-4">
           <DownloadButton location="cta" />
-          <p className="text-xs text-faint">{REQUIREMENTS}</p>
+          <Requirements />
         </div>
         <ul className="mt-10 flex flex-wrap justify-center gap-2">
           {MACOS_VERSIONS.map((v) => (

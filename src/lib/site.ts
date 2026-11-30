@@ -10,7 +10,11 @@ export const APP_VERSION = "0.2.2";
 // of this public repo. Built from Tubo/linux with `npm run dist`.
 export const LINUX_DOWNLOAD_URL =
   "https://github.com/AlekDob/tubo-landing/releases/download/linux-v0.2.2/Tubo-x86_64.AppImage";
-export const REQUIREMENTS = `Requires macOS 13 Ventura or later · Apple Silicon & Intel · v${APP_VERSION}`;
+export const REQUIREMENTS = {
+  macos: `Requires macOS 13 Ventura or later · Apple Silicon & Intel · v${APP_VERSION}`,
+  linux: `64-bit Linux (x86_64) · AppImage · v${APP_VERSION}`,
+  windows: "Windows version coming soon · available now for macOS and Linux",
+} as const;
 
 export const AUTHOR = { name: "Alek Dobrohotov", url: "https://alekdob.com" } as const;
 
