@@ -60,8 +60,9 @@ function readForm(form: HTMLFormElement, platform: Platform): SubscribePayload {
 }
 
 // Programmatic click on a download link: the browser saves the file and the page stays put.
+// The OS goes in `app_os`: OpenPanel silently drops a property named `platform`.
 function startDownload(track: Track, platform: Ready, withEmail: boolean) {
-  track("download_started", { platform, with_email: withEmail });
+  track("download_started", { app_os: platform, with_email: withEmail });
   const a = document.createElement("a");
   a.href = DOWNLOAD[platform].url;
   a.download = "";
@@ -94,7 +95,7 @@ function DownloadForm({ platform, onDone }: { platform: Ready; onDone: (d: Done)
     const payload = readForm(e.currentTarget, platform);
     // Fire and forget: the download never waits on our API or on Resend.
     void postSubscribe(payload);
-    track("email_submitted", { platform, newsletter: payload.newsletter });
+    track("email_submitted", { app_os: platform, newsletter: payload.newsletter });
     startDownload(track, platform, true);
     onDone({ platform, newsletter: payload.newsletter });
   }
@@ -113,7 +114,7 @@ function DownloadForm({ platform, onDone }: { platform: Ready; onDone: (d: Done)
         {DOWNLOAD[platform].label}
       </button>
       {/* The plain link already downloads; we only record that it happened without an email. */}
-      <JustDownload url={DOWNLOAD[platform].url} onClick={() => { track("download_started", { platform, with_email: false }); onDone({ platform, newsletter: false }); }} />
+      <JustDownload url={DOWNLOAD[platform].url} onClick={() => { track("download_started", { app_os: platform, with_email: false }); onDone({ platform, newsletter: false }); }} />
       <CoffeeLine className="border-t border-line pt-4" />
     </form>
   );
@@ -156,7 +157,7 @@ function WaitlistForm({ platform, onDone }: { platform: "windows"; onDone: (d: D
     setState("sending");
     // Here we do wait: joining the list is the whole point, so a failure must be visible.
     if (!(await postSubscribe(readForm(e.currentTarget, platform)))) return setState("error");
-    track("email_submitted", { platform, newsletter: false });
+    track("email_submitted", { app_os: platform, newsletter: false });
     track(`${platform}_waitlist_joined`);
     onDone({ platform, newsletter: false });
   }
