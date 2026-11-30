@@ -1,8 +1,10 @@
 import pipDesk from "@/assets/pip-desk.webp";
 import mediaKeys from "@/assets/media-keys.webp";
 import livingRoom from "@/assets/living-room.webp";
+import kitchenMini from "@/assets/kitchen-mini.webp";
 import { FeatureStory, type Story } from "./FeatureStory";
 import { PipFloat } from "./PipFloat";
+import { MiniBarFloat } from "./MiniBarFloat";
 
 // Only features that ship today (see Tubo/CLAUDE.md roadmap). Photos are generated with Higgsfield.
 const STORIES: Story[] = [
@@ -13,6 +15,14 @@ const STORIES: Story[] = [
     image: pipDesk,
     alt: "A developer at night with a code editor open and a small floating video in the corner of the screen",
     overlay: <PipFloat />,
+  },
+  {
+    label: "Mini player",
+    title: "Shrink it down, keep it playing.",
+    body: "Turn Tubo into a small player that stays on top of your other windows. Keep the video, or switch to a slim bar with the song, the cover and a play button. One click brings the full window back.",
+    image: kitchenMini,
+    alt: "A person cooking in a warm, dimly lit kitchen at night, with a laptop open on the counter",
+    overlay: <MiniBarFloat />,
   },
   {
     label: "Media keys",

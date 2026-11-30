@@ -47,6 +47,11 @@
   50% { transform: translateY(-8px); }
 }
 
+@keyframes eq-bar {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+
 @keyframes pip-progress {
   from { transform: scaleX(0.08); }
   to { transform: scaleX(1); }
@@ -80,6 +85,13 @@
     linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.45) 100%),
     radial-gradient(60% 50% at 50% 58%, #ffb26b 0%, transparent 70%),
     linear-gradient(180deg, #3b2a4a 0%, #c8604a 48%, #2a1c22 52%, #120d10 100%);
+}
+
+/* Mini player bar on the Mini player photo: cover art and the blurred tint it casts. */
+.mini-bar-cover { background: linear-gradient(135deg, #ff4438 0%, #b0305a 55%, #3a1a40 100%); }
+.mini-bar-tint {
+  background: linear-gradient(120deg, #ff4438 0%, #8a2a55 45%, #1c1226 100%);
+  opacity: 0.8;
 }
 
 /* Download button: soft glow halo + a light sweep on hover (opacity/transform only).
@@ -144,6 +156,7 @@
 
   .pip-bob { animation: pip-bob 5s ease-in-out infinite; }
   .pip-progress { animation: pip-progress 14s linear infinite; }
+  .eq-bar { animation: eq-bar 0.9s ease-in-out infinite; }
   .glow-breathe { animation: glow-breathe 7s ease-in-out infinite; }
   .btn-download:hover .btn-sheen::after { animation: sheen 0.9s ease; }
 
