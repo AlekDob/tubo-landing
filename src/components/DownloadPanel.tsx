@@ -3,29 +3,36 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useOpenPanel } from "@openpanel/nextjs";
-import { DOWNLOAD_URL } from "@/lib/site";
+import { DOWNLOAD_URL, LINUX_DOWNLOAD_URL } from "@/lib/site";
 import type { Platform, SubscribePayload } from "@/lib/subscribe";
 import { ArrowDownIcon, DOWNLOAD_BUTTON_CLASS } from "./DownloadButton";
 
 type Track = ReturnType<typeof useOpenPanel>["track"];
 type Done = { platform: Platform; newsletter: boolean } | null;
+// Platforms with a real build; the rest get a waitlist.
+type Ready = Exclude<Platform, "windows">;
+
+const DOWNLOAD: Record<Ready, { url: string; label: string; done: string }> = {
+  macos: { url: DOWNLOAD_URL, label: "Download for macOS", done: "Open Tubo.dmg and drag Tubo into Applications." },
+  linux: { url: LINUX_DOWNLOAD_URL, label: "Download for Linux", done: "Make Tubo-x86_64.AppImage executable (chmod +x) and open it." },
+};
 
 const COPY = {
   macos: { title: "Download Tubo", body: "Free, for macOS 13 Ventura or later." },
-  linux: { title: "Tubo for Linux is on the way", body: "Leave your email and we'll write to you once it's ready." },
+  linux: { title: "Download Tubo", body: "Free, for 64-bit Linux (x86_64 AppImage)." },
   windows: { title: "Tubo for Windows is on the way", body: "Leave your email and we'll write to you once it's ready." },
 } as const;
 
 const OPTIONS: Array<{ value: Platform; label: string; soon?: boolean }> = [
   { value: "macos", label: "macOS" },
-  { value: "linux", label: "Linux", soon: true },
+  { value: "linux", label: "Linux" },
   { value: "windows", label: "Windows", soon: true },
 ];
 
 const INPUT_CLASS =
   "h-12 w-full rounded-xl border border-line bg-background px-4 text-[15px] text-foreground placeholder:text-faint transition focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
 
-// Linux and Windows visitors land straight on their waitlist: that is the question they came with.
+// Visitors land on their own platform: the Linux build, or the Windows waitlist.
 function detectPlatform(): Platform {
   const ua = navigator.userAgent;
   if (ua.includes("Windows")) return "windows";
@@ -58,11 +65,11 @@ function readForm(form: HTMLFormElement, platform: Platform): SubscribePayload {
   };
 }
 
-// Programmatic click on a download link: the browser saves the DMG and the page stays put.
-function startDownload(track: Track, withEmail: boolean) {
-  track("download_started", { with_email: withEmail });
+// Programmatic click on a download link: the browser saves the file and the page stays put.
+function startDownload(track: Track, platform: Ready, withEmail: boolean) {
+  track("download_started", { platform, with_email: withEmail });
   const a = document.createElement("a");
-  a.href = DOWNLOAD_URL;
+  a.href = DOWNLOAD[platform].url;
   a.download = "";
   a.click();
 }
@@ -79,23 +86,23 @@ export function DownloadPanel({ onClose }: { onClose: () => void }) {
         <>
           <PlatformPicker value={platform} onChange={setPlatform} />
           <Heading title={COPY[platform].title} body={COPY[platform].body} />
-          {platform === "macos" ? <MacForm onDone={setDone} /> : <WaitlistForm platform={platform} onDone={setDone} />}
+          {platform === "windows" ? <WaitlistForm platform={platform} onDone={setDone} /> : <DownloadForm key={platform} platform={platform} onDone={setDone} />}
         </>
       )}
     </div>
   );
 }
 
-function MacForm({ onDone }: { onDone: (d: Done) => void }) {
+function DownloadForm({ platform, onDone }: { platform: Ready; onDone: (d: Done) => void }) {
   const { track } = useOpenPanel();
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const payload = readForm(e.currentTarget, "macos");
+    const payload = readForm(e.currentTarget, platform);
     // Fire and forget: the download never waits on our API or on Resend.
     void postSubscribe(payload);
-    track("email_submitted", { platform: "macos", newsletter: payload.newsletter });
-    startDownload(track, true);
-    onDone({ platform: "macos", newsletter: payload.newsletter });
+    track("email_submitted", { platform, newsletter: payload.newsletter });
+    startDownload(track, platform, true);
+    onDone({ platform, newsletter: payload.newsletter });
   }
   return (
     <form onSubmit={submit} className="mt-6 space-y-4">
@@ -109,25 +116,25 @@ function MacForm({ onDone }: { onDone: (d: Done) => void }) {
       </label>
       <button type="submit" className={`${DOWNLOAD_BUTTON_CLASS} h-12 w-full gap-2 px-6 text-[15px]`}>
         <ArrowDownIcon />
-        Download for macOS
+        {DOWNLOAD[platform].label}
       </button>
       {/* The plain link already downloads; we only record that it happened without an email. */}
-      <JustDownload onClick={() => { track("download_started", { with_email: false }); onDone({ platform: "macos", newsletter: false }); }} />
+      <JustDownload url={DOWNLOAD[platform].url} onClick={() => { track("download_started", { platform, with_email: false }); onDone({ platform, newsletter: false }); }} />
     </form>
   );
 }
 
-function JustDownload({ onClick }: { onClick: () => void }) {
+function JustDownload({ url, onClick }: { url: string; onClick: () => void }) {
   return (
     <p className="text-center">
-      <a href={DOWNLOAD_URL} download onClick={onClick} className="text-xs text-faint underline-offset-4 transition hover:text-muted hover:underline">
+      <a href={url} download onClick={onClick} className="text-xs text-faint underline-offset-4 transition hover:text-muted hover:underline">
         Just download
       </a>
     </p>
   );
 }
 
-function WaitlistForm({ platform, onDone }: { platform: Exclude<Platform, "macos">; onDone: (d: Done) => void }) {
+function WaitlistForm({ platform, onDone }: { platform: "windows"; onDone: (d: Done) => void }) {
   const { track } = useOpenPanel();
   const [state, setState] = useState<"idle" | "sending" | "error">("idle");
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -190,16 +197,15 @@ function Heading({ title, body }: { title: string; body: string }) {
 }
 
 function DoneView({ platform, newsletter }: NonNullable<Done>) {
-  if (platform !== "macos") {
-    const name = platform === "linux" ? "Linux" : "Windows";
-    return <Heading title="You're on the list." body={`We'll email you when Tubo for ${name} is ready.`} />;
+  if (platform === "windows") {
+    return <Heading title="You're on the list." body="We'll email you when Tubo for Windows is ready." />;
   }
   return (
     <div role="status">
-      <Heading title="Your download has started." body="Open Tubo.dmg and drag Tubo into Applications." />
+      <Heading title="Your download has started." body={DOWNLOAD[platform].done} />
       {newsletter && <p className="mt-3 text-[15px] text-muted">Thanks. We&apos;ll email you when a new version is out.</p>}
       <p className="mt-6 text-sm text-faint">
-        Didn&apos;t start? <a href={DOWNLOAD_URL} download className="text-foreground underline underline-offset-4">Download again</a>
+        Didn&apos;t start? <a href={DOWNLOAD[platform].url} download className="text-foreground underline underline-offset-4">Download again</a>
       </p>
     </div>
   );

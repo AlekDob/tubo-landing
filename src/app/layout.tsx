@@ -63,7 +63,7 @@ const jsonLd = {
   description: DESCRIPTION,
   url: SITE_URL,
   applicationCategory: "MultimediaApplication",
-  operatingSystem: "macOS 13 or later",
+  operatingSystem: "macOS 13 or later, Linux (x86_64)",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
   softwareVersion: APP_VERSION,

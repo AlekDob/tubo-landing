@@ -31,7 +31,7 @@ function RisingWords({ text, start }: { text: string; start: number }) {
 function HeroCopy() {
   return (
     <>
-      <p className="hero-in text-sm text-muted">Free · Native · For macOS</p>
+      <p className="hero-in text-sm text-muted">Free · For macOS and Linux</p>
       <h1 className="mt-5 text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-7xl md:text-8xl">
         <RisingWords text="YouTube, at home" start={0.1} />
         <span className="block font-serif font-normal italic tracking-[-0.01em] text-accent">

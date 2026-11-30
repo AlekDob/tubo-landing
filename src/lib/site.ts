@@ -6,6 +6,10 @@ export const SITE_NAME = "Tubo";
 // The signed + notarized DMG is copied here by the release flow (not committed by hand).
 export const DOWNLOAD_URL = "/download/Tubo.dmg";
 export const APP_VERSION = "0.2.2";
+// The Linux AppImage (~116 MB) is too big for git and Vercel, so it lives on a GitHub release
+// of this public repo. Built from Tubo/linux with `npm run dist`.
+export const LINUX_DOWNLOAD_URL =
+  "https://github.com/AlekDob/tubo-landing/releases/download/linux-v0.2.2/Tubo-x86_64.AppImage";
 export const REQUIREMENTS = `Requires macOS 13 Ventura or later · Apple Silicon & Intel · v${APP_VERSION}`;
 
 export const AUTHOR = { name: "Alek Dobrohotov", url: "https://alekdob.com" } as const;

@@ -30,7 +30,7 @@ const PLATFORM_NAME = { macos: "macOS", linux: "Linux", windows: "Windows" } as 
 const SAVE_LABEL: Record<SaveResult, string> = { added: "Aggiunto", skipped: "Non salvato (niente consenso)", failed: "ERRORE", "not-configured": "Non configurato" };
 
 function notify(input: SubscribePayload, saved: SaveResult, country: string) {
-  const waitlist = input.platform !== "macos";
+  const waitlist = input.platform === "windows";
   const name = PLATFORM_NAME[input.platform];
   return sendNotification({
     eyebrow: waitlist ? "Lista d'attesa" : "Nuovo download",
