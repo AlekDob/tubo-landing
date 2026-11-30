@@ -197,7 +197,10 @@ function DoneView({ platform, newsletter }: NonNullable<Done>) {
     <div role="status">
       <Heading title="Your download has started." body={DOWNLOAD[platform].done} />
       {newsletter && <p className="mt-3 text-[15px] text-muted">Thanks. We&apos;ll email you when a new version is out.</p>}
-      <p className="mt-6 text-sm text-faint">
+      <p className="mt-6 text-[15px] text-muted">
+        Tubo is free. If you like it, <a href="/support" className="text-foreground underline underline-offset-4 hover:text-accent">buy it a coffee</a>.
+      </p>
+      <p className="mt-3 text-sm text-faint">
         Didn&apos;t start? <a href={DOWNLOAD[platform].url} download className="text-foreground underline underline-offset-4">Download again</a>
       </p>
     </div>

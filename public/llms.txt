@@ -5,7 +5,7 @@
 ## Platforms
 
 - macOS 13 Ventura or later, Apple Silicon and Intel. Native app written in Swift (SwiftUI + WebKit), with a Liquid Glass look on macOS 26 Tahoe. Download: https://www.tubo.you/download/Tubo.dmg
-- Linux, 64-bit (x86_64), as an AppImage built on Chromium (Electron). Download: https://github.com/AlekDob/tubo-landing/releases/download/linux-v0.3.0/Tubo-x86_64.AppImage
+- Linux, 64-bit (x86_64), as an AppImage built on Chromium (Electron). Download: https://github.com/AlekDob/tubo-landing/releases/download/linux-v0.3.1/Tubo-x86_64.AppImage
 - Windows: not available yet (waitlist on the website).
 
 ## Features
@@ -22,4 +22,7 @@
 
 - Website: https://www.tubo.you
 - Privacy policy: https://www.tubo.you/privacy
-- Current version: 0.3.0
+- Current version: 0.3.1
+
+## Support
+- Tubo is free. You can buy it a coffee at https://www.tubo.you/support (Stripe checkout).

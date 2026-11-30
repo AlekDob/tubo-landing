@@ -4,6 +4,7 @@ import { Statement } from "@/components/Statement";
 import { Stories } from "@/components/Stories";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { Download } from "@/components/Download";
+import { Support } from "@/components/Support";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <Stories />
         <FeatureGrid />
         <Download />
+        <Support />
       </main>
       <Footer />
     </>
