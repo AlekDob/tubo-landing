@@ -7,6 +7,7 @@ import { DOWNLOAD_URL, LINUX_DOWNLOAD_URL } from "@/lib/site";
 import { detectPlatform } from "@/lib/platform";
 import type { Platform, SubscribePayload } from "@/lib/subscribe";
 import { ArrowDownIcon, DOWNLOAD_BUTTON_CLASS } from "./DownloadButton";
+import { CupIcon } from "./Support";
 
 type Track = ReturnType<typeof useOpenPanel>["track"];
 type Done = { platform: Platform; newsletter: boolean } | null;
@@ -113,18 +114,27 @@ function DownloadForm({ platform, onDone }: { platform: Ready; onDone: (d: Done)
       </button>
       {/* The plain link already downloads; we only record that it happened without an email. */}
       <JustDownload url={DOWNLOAD[platform].url} onClick={() => { track("download_started", { platform, with_email: false }); onDone({ platform, newsletter: false }); }} />
-      <CoffeeLine className="border-t border-line pt-4 text-center text-xs text-faint" />
+      <CoffeeLine className="border-t border-line pt-4" />
     </form>
   );
 }
 
-// "Buy Tubo a coffee" line: under the form and again once the download has started.
+// "Buy Tubo a coffee" row: under the form and again once the download has started.
+// A tinted pill, so it is seen without competing with the red download button.
 function CoffeeLine({ className }: { className: string }) {
   return (
-    <p className={className}>
-      Tubo is free. If you like it,{" "}
-      <a href="/support" data-track="support_click" data-amount="modal" className="text-foreground underline underline-offset-4 hover:text-accent">buy it a coffee</a>.
-    </p>
+    <div className={`flex flex-wrap items-center justify-between gap-3 ${className}`}>
+      <p className="text-sm text-muted">Tubo is free. Like it?</p>
+      <a
+        href="/support"
+        data-track="support_click"
+        data-amount="modal"
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 text-sm font-medium text-foreground transition hover:border-accent hover:bg-accent/20"
+      >
+        <span className="text-accent"><CupIcon /></span>
+        Buy Tubo a coffee
+      </a>
+    </div>
   );
 }
 
@@ -208,7 +218,7 @@ function DoneView({ platform, newsletter }: NonNullable<Done>) {
     <div role="status">
       <Heading title="Your download has started." body={DOWNLOAD[platform].done} />
       {newsletter && <p className="mt-3 text-[15px] text-muted">Thanks. We&apos;ll email you when a new version is out.</p>}
-      <CoffeeLine className="mt-6 text-[15px] text-muted" />
+      <CoffeeLine className="mt-6 border-t border-line pt-4" />
       <p className="mt-3 text-sm text-faint">
         Didn&apos;t start? <a href={DOWNLOAD[platform].url} download className="text-foreground underline underline-offset-4">Download again</a>
       </p>
