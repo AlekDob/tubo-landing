@@ -21,11 +21,11 @@ export const REQUIREMENTS = {
 export const SUPPORT_URL = `${SITE_URL}/support`;
 export const SUPPORT = {
   tiers: [
-    { cups: 1, amount: 3, label: "A coffee", url: "STRIPE_LINK_3" },
-    { cups: 3, amount: 8, label: "Three coffees", url: "STRIPE_LINK_8" },
-    { cups: 5, amount: 12, label: "A week of coffee", url: "STRIPE_LINK_12" },
+    { cups: 1, amount: 3, label: "A coffee", url: "https://buy.stripe.com/14A4gt2y00il3Sn4b70Ba00" },
+    { cups: 3, amount: 8, label: "Three coffees", url: "https://buy.stripe.com/8x25kx7Skfdf60v0YV0Ba01" },
+    { cups: 5, amount: 12, label: "A week of coffee", url: "https://buy.stripe.com/8x2bIV1tW9SV0Gbazv0Ba02" },
   ],
-  customUrl: "STRIPE_LINK_CUSTOM",
+  customUrl: "https://buy.stripe.com/7sY14ha0s9SVdsXgXT0Ba03",
 } as const;
 
 export const AUTHOR = { name: "Alek Dobrohotov", url: "https://alekdob.com" } as const;
