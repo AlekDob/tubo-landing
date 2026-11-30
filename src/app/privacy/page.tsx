@@ -22,8 +22,8 @@ export default function PrivacyPage() {
             wrapper for YouTube: on macOS it uses Apple&apos;s WKWebView, on
             Linux it uses Chromium (Electron). Your privacy is
             important to us. This policy explains what data the Tubo app collects
-            (or rather, does not collect), and the anonymous statistics this
-            website uses.
+            (almost nothing: an anonymous usage count), and the anonymous
+            statistics this website uses.
           </p>
         </section>
 
@@ -32,16 +32,24 @@ export default function PrivacyPage() {
             Data Collection in the App
           </h2>
           <p>
-            The Tubo app does <strong>not</strong> collect, store, or transmit any
-            personal data. Specifically:
+            The Tubo app does <strong>not</strong> collect or store any personal
+            data. Specifically:
           </p>
           <ul className="list-disc pl-6 mt-3 space-y-2">
-            <li>No analytics or tracking SDKs are included</li>
-            <li>No personal information is collected</li>
-            <li>No usage data is sent to our servers</li>
+            <li>No personal information is collected: no name, no email, no account</li>
+            <li>Nothing about what you watch or search is ever sent</li>
             <li>No cookies are set by Tubo itself</li>
             <li>No third-party advertising frameworks are used</li>
           </ul>
+          <p className="mt-3">
+            Usage count: when it starts, and then once a day, Tubo sends one
+            anonymous ping to our OpenPanel server in the European Union. It
+            contains only your system (Mac or Linux) and the Tubo version, so
+            we know how many people use the app and which versions are still
+            around. There is no ID that follows you over time. Your IP address is
+            used only to estimate the country and is not stored. The data is
+            never sold or shared.
+          </p>
           <p className="mt-3">
             Update check: when it starts, and then once a day, Tubo downloads a
             small public file (tubo.you/version.json) to see if a new version
@@ -56,7 +64,7 @@ export default function PrivacyPage() {
             This Website
           </h2>
           <p>
-            The website tubo.you (not the app) uses OpenPanel, a privacy-friendly
+            The website tubo.you uses OpenPanel, a privacy-friendly
             analytics tool, to count visits and Download button clicks. It runs
             on our own server in the European Union.
           </p>

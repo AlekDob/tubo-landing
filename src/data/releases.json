@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.3",
+    "date": "2026-11-30",
+    "notes": [
+      "The mini player shows the video again after a search on YouTube Music, instead of a squeezed results page.",
+      "Tubo now counts active users anonymously: once a day it sends only your system (Mac or Linux) and the app version, no ID. Details on the privacy page."
+    ]
+  },
+  {
     "version": "0.3.2",
     "date": "2026-11-30",
     "notes": [
@@ -28,12 +36,16 @@
   {
     "version": "0.2.2",
     "date": "2026-11-26",
-    "notes": ["Google sign-in no longer stalls on country domains like google.it."]
+    "notes": [
+      "Google sign-in no longer stalls on country domains like google.it."
+    ]
   },
   {
     "version": "0.2.1",
     "date": "2026-11-26",
-    "notes": ["Google sign-in works again."]
+    "notes": [
+      "Google sign-in works again."
+    ]
   },
   {
     "version": "0.2.0",

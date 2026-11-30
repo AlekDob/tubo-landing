@@ -7,7 +7,7 @@ const DETAILS = [
   { title: "Always on top", body: "On macOS, pin the player above every other window while you work or chat." },
   { title: "Free, really", body: "No subscription, no trial, no sign-up. Download it and keep it." },
   { title: "Native on the Mac", body: "Swift and WebKit on macOS, no Electron eating your battery. On Linux it runs on Chromium, so YouTube works as it should." },
-  { title: "Nothing collected", body: "The app collects nothing: no tracking, no account. Your viewing stays between you and YouTube." },
+  { title: "Nothing personal", body: "No account, no profile of you. The app only counts active users, anonymously. Your viewing stays between you and YouTube." },
 ] as const;
 
 // Not shipped yet: shown as "coming soon", never as available.

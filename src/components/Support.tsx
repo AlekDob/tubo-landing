@@ -13,7 +13,7 @@ export function Support() {
           <span className="block font-serif font-normal italic text-accent">Coffee keeps it going.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-md text-lg text-muted">
-          No ads, no subscription, no tracking. If Tubo earned a spot on your desktop, buy it a coffee.
+          No ads, no subscription, no account. If Tubo earned a spot on your desktop, buy it a coffee.
           It pays for the Apple developer account and the time that goes into every new version.
         </p>
         <ul className="mt-12 grid gap-3 sm:grid-cols-3">
