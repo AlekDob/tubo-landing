@@ -4,6 +4,7 @@ import { Wordmark } from "./Logo";
 const FOOTER_LINKS = [
   { href: "/#features", label: "Features" },
   { href: "/#download", label: "Download" },
+  { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },
 ] as const;
 

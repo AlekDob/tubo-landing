@@ -16,6 +16,18 @@ export const REQUIREMENTS = {
   windows: "Windows version coming soon · available now for macOS and Linux",
 } as const;
 
+// "Buy Tubo a coffee": Stripe Payment Links on the Studio Futuro account, EUR. Each one
+// redirects to /support/thanks. The app's Support button opens SUPPORT_URL.
+export const SUPPORT_URL = `${SITE_URL}/support`;
+export const SUPPORT = {
+  tiers: [
+    { cups: 1, amount: 3, label: "A coffee", url: "STRIPE_LINK_3" },
+    { cups: 3, amount: 8, label: "Three coffees", url: "STRIPE_LINK_8" },
+    { cups: 5, amount: 12, label: "A week of coffee", url: "STRIPE_LINK_12" },
+  ],
+  customUrl: "STRIPE_LINK_CUSTOM",
+} as const;
+
 export const AUTHOR = { name: "Alek Dobrohotov", url: "https://alekdob.com" } as const;
 
 // OpenPanel analytics: self-hosted in the EU, cookieless. The clientId is a write-only web

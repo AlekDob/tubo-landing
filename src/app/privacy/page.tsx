@@ -143,6 +143,23 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="text-xl font-semibold text-white mb-3">
+            Support Payments
+          </h2>
+          <p>
+            If you choose to buy Tubo a coffee, the payment is handled by
+            Stripe on its own checkout page. Stripe processes your card or
+            wallet details and email address to complete the payment and send
+            the receipt, under the{" "}
+            <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Stripe Privacy Policy</a>.
+            We receive the amount, your email address and the country of the
+            payment, and keep them only for accounting. We never see your card
+            details. Payments are received by Studio Futuro, the studio of
+            Alek Dobrohotov.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">
             Changes to This Policy
           </h2>
           <p>
