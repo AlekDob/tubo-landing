@@ -11,7 +11,7 @@ const DETAILS = [
 ] as const;
 
 // Not shipped yet: shown as "coming soon", never as available.
-const COMING_SOON = ["SponsorBlock", "Preferences", "Mini player"] as const;
+const COMING_SOON = ["SponsorBlock", "Preferences"] as const;
 
 export function FeatureGrid() {
   return (

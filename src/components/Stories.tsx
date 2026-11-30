@@ -1,8 +1,10 @@
 import pipDesk from "@/assets/pip-desk.webp";
 import mediaKeys from "@/assets/media-keys.webp";
 import livingRoom from "@/assets/living-room.webp";
+import kitchenMini from "@/assets/kitchen-mini.webp";
 import { FeatureStory, type Story } from "./FeatureStory";
 import { PipFloat } from "./PipFloat";
+import { MiniBarFloat } from "./MiniBarFloat";
 
 // Only features that ship today (see Tubo/CLAUDE.md roadmap). Photos are generated with Higgsfield.
 const STORIES: Story[] = [
@@ -15,9 +17,17 @@ const STORIES: Story[] = [
     overlay: <PipFloat />,
   },
   {
+    label: "Mini player",
+    title: "Shrink it down, keep it playing.",
+    body: "Turn Tubo into a small player that stays on top of your other windows. Keep the video, or switch to a slim bar with the song and its cover. Play, skip, like or dislike without leaving what you are doing. One click brings the full window back.",
+    image: kitchenMini,
+    alt: "A person cooking in a warm, dimly lit kitchen at night, with a laptop open on the counter",
+    overlay: <MiniBarFloat />,
+  },
+  {
     label: "Media keys",
     title: "The play key just works.",
-    body: "Play and pause from your keyboard or your headphones. On a Mac, Tubo shows up in Now Playing and Control Center like any other music app.",
+    body: "Play and pause from your keyboard or your headphones. On a Mac, Tubo shows up in Now Playing and Control Center, and puts a small player in the menu bar. On Linux it shows up in your desktop's media controls, like the Omarchy top bar.",
     image: mediaKeys,
     alt: "A finger pressing the play and pause key on a laptop keyboard",
   },
