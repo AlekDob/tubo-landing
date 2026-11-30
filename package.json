@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "release-email": "node --env-file-if-exists=.env.local scripts/release-email.mjs"
   },
   "dependencies": {
     "@openpanel/nextjs": "^1.5.4",

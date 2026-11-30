@@ -42,6 +42,13 @@ export default function PrivacyPage() {
             <li>No cookies are set by Tubo itself</li>
             <li>No third-party advertising frameworks are used</li>
           </ul>
+          <p className="mt-3">
+            Update check: when it starts, and then once a day, Tubo downloads a
+            small public file (tubo.you/version.json) to see if a new version
+            is out. The request carries nothing about you or what you watch.
+            Like any web request, it reaches our hosting provider (Vercel) with
+            your IP address, which we do not store or use.
+          </p>
         </section>
 
         <section>

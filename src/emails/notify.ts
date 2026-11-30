@@ -1,16 +1,12 @@
 import "server-only";
 import { resendPost } from "@/lib/resend";
+import theme from "./theme.json";
 
 // Tubo colours from src/app/globals.css, flattened to hex: email clients ignore CSS variables.
-const BG = "#0b0a0a";
-const CARD = "#141212";
-const BORDER = "#2a2625";
-const TEXT = "#f4f1ee";
-const MUTED = "#a39d98";
-const ACCENT = "#ff4438";
+// JSON so scripts/release-email.mjs (plain Node) shares the same palette.
+const { bg: BG, card: CARD, border: BORDER, text: TEXT, muted: MUTED, accent: ACCENT, font: FONT } = theme;
 
 const NOTIFY_TO = "gmail@alekdob.com";
-const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
 
 export interface Notification {
   eyebrow: string;
