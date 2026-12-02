@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.5",
+    "date": "2026-12-02",
+    "notes": [
+      "Mac: new Tubo > What's New… menu item, to see what changed in each version.",
+      "Linux: new ... button at the end of the toolbar. It shows your Tubo version, checks for updates when you ask and opens What's new."
+    ]
+  },
+  {
     "version": "0.3.4",
     "date": "2026-12-02",
     "notes": [
