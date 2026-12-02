@@ -2,7 +2,9 @@ import { DownloadButton } from "./DownloadButton";
 import { Wordmark } from "./Logo";
 
 const NAV_LINKS = [
-  { href: "#features", label: "Features" },
+  // WHY: "/#features" (not "#features") so the link also works from /changelog and /support.
+  { href: "/#features", label: "Features" },
+  { href: "/changelog", label: "What's new" },
 ] as const;
 
 // Server component: the "solid on scroll" effect is a CSS scroll timeline (.nav-shell).
