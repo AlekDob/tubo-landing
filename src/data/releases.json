@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.3.4",
+    "date": "2026-12-02",
+    "notes": [
+      "Closing a tab now stops its video. Before, the audio kept playing in the background."
+    ]
+  },
+  {
     "version": "0.3.3",
     "date": "2026-11-30",
     "notes": [
