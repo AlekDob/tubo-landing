@@ -33,6 +33,8 @@ export const SUPPORT = {
 } as const;
 
 export const AUTHOR = { name: "Alek Dobrohotov", url: "https://alekdob.com" } as const;
+// The studio behind Tubo: credited in the footer, JSON-LD and llms.txt.
+export const STUDIO = { name: "Studio Futuro", url: "https://www.studiofuturo.ai" } as const;
 
 // OpenPanel analytics: self-hosted in the EU, cookieless. The clientId is a write-only web
 // client (no secret), so the public default is safe; the env var lets Vercel override it.

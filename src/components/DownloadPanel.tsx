@@ -31,7 +31,7 @@ const OPTIONS: Array<{ value: Platform; label: string; soon?: boolean }> = [
   { value: "windows", label: "Windows", soon: true },
 ];
 
-const INPUT_CLASS =
+export const INPUT_CLASS =
   "h-12 w-full rounded-xl border border-line bg-background px-4 text-[15px] text-foreground placeholder:text-faint transition focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/25";
 
 // keepalive: the request survives even if the page navigates away right after.

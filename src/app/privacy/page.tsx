@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white px-6 py-20 max-w-3xl mx-auto">
       <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-      <p className="text-neutral-400 mb-12">Last updated: November 30, 2026</p>
+      <p className="text-neutral-400 mb-12">Last updated: December 5, 2026</p>
 
       <div className="space-y-8 text-neutral-300 leading-relaxed">
         <section>
@@ -170,6 +170,18 @@ export default function PrivacyPage() {
             payment, and keep them only for accounting. We never see your card
             details. Payments are received by Studio Futuro, the studio of
             Alek Dobrohotov.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-3">
+            Feedback Form
+          </h2>
+          <p>
+            What you write on the feedback page is sent to us as one email,
+            through Resend, and is not stored on the website. Your email address
+            is optional: if you leave it, we only use it to answer you. It is
+            not added to any mailing list.
           </p>
         </section>
 

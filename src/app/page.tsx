@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { AppPreview } from "@/components/AppPreview";
 import { Statement } from "@/components/Statement";
 import { Stories } from "@/components/Stories";
 import { FeatureGrid } from "@/components/FeatureGrid";
@@ -13,6 +14,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <AppPreview />
         <Statement />
         <Stories />
         <FeatureGrid />

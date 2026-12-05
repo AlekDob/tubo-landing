@@ -2,20 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { formatWhen, sendNotification } from "@/emails/notify";
 import { saveContact, type SaveResult } from "@/lib/resend";
 import { isEmail, isPlatform, type SubscribePayload } from "@/lib/subscribe";
-
-const LIMIT = 5;
-const WINDOW_MS = 10 * 60 * 1000;
-// ponytail: in-memory, per serverless instance; it stops casual loops, not a botnet.
-// Move to Upstash/KV if the inbox ever gets flooded.
-const hits = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > LIMIT;
-}
+import { clientIp, isRateLimited } from "@/lib/rate-limit";
 
 // Trust boundary: nothing from the browser is used before it passes these checks.
 function parsePayload(body: unknown): SubscribePayload | null {
@@ -53,8 +40,7 @@ export async function POST(req: NextRequest) {
   // Bots get a fake success, so they have no signal to adapt to.
   if (input.website) return NextResponse.json({ ok: true });
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (isRateLimited(ip)) return NextResponse.json({ error: "rate-limited" }, { status: 429 });
+  if (isRateLimited(clientIp(req.headers))) return NextResponse.json({ error: "rate-limited" }, { status: 429 });
 
   const saved = await saveContact(input);
   const notified = await notify(input, saved, req.headers.get("x-vercel-ip-country") ?? "sconosciuto");

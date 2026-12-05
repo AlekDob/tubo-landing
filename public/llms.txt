@@ -1,11 +1,11 @@
 # Tubo
 
-> Tubo is a free desktop app for YouTube and YouTube Music, for macOS and Linux. It gives YouTube its own window with browser-style tabs, Picture-in-Picture and media keys. Made by Alek Dobrohotov.
+> Tubo is a free desktop app for YouTube and YouTube Music, for macOS and Linux. It gives YouTube its own window with browser-style tabs, Picture-in-Picture and media keys. Made by Alek Dobrohotov at Studio Futuro (https://www.studiofuturo.ai), a software and AI studio.
 
 ## Platforms
 
 - macOS 13 Ventura or later, Apple Silicon and Intel. Native app written in Swift (SwiftUI + WebKit), with a Liquid Glass look on macOS 26 Tahoe. Download: https://www.tubo.you/download/Tubo.dmg
-- Linux, 64-bit (x86_64), as an AppImage built on Chromium (Electron). Download: https://github.com/AlekDob/tubo-landing/releases/download/linux-v0.3.1/Tubo-x86_64.AppImage
+- Linux, 64-bit (x86_64), as an AppImage built on Chromium (Electron). Download: https://github.com/AlekDob/tubo-landing/releases/download/linux-v0.3.5/Tubo-x86_64.AppImage
 - Windows: not available yet (waitlist on the website).
 
 ## Features
@@ -16,13 +16,14 @@
 - Play and pause with keyboard media keys; on macOS Tubo appears in Now Playing and Control Center and adds a player to the menu bar; on Linux it shows in the desktop media controls (MPRIS), such as the Omarchy bar.
 - Always-on-top player window (macOS).
 - Only YouTube and Google sign-in open inside Tubo; other links open in your browser.
-- Free: no subscription, no account, no tracking in the app.
+- Free: no subscription, no account. The app only sends an anonymous daily ping (system and app version, no ID) to count active users.
 
 ## Links
 
 - Website: https://www.tubo.you
 - Privacy policy: https://www.tubo.you/privacy
-- Current version: 0.3.1
+- Feedback: https://www.tubo.you/feedback
+- Current version: 0.3.5
 
 ## Support
 - Tubo is free. You can buy it a coffee at https://www.tubo.you/support (Stripe checkout).

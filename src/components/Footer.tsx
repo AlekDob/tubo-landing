@@ -1,10 +1,11 @@
-import { AUTHOR } from "@/lib/site";
+import { AUTHOR, STUDIO } from "@/lib/site";
 import { Wordmark } from "./Logo";
 
 const FOOTER_LINKS = [
   { href: "/#features", label: "Features" },
   { href: "/#download", label: "Download" },
   { href: "/changelog", label: "What's new" },
+  { href: "/feedback", label: "Feedback" },
   { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },
 ] as const;
@@ -19,6 +20,11 @@ export function Footer() {
             Made by{" "}
             <a href={AUTHOR.url} target="_blank" rel="noopener noreferrer" className="text-muted underline-offset-4 hover:underline">
               {AUTHOR.name}
+            </a>{" "}
+            at{" "}
+            {/* utm_source: so visits from Tubo show up as such in Studio Futuro's analytics. */}
+            <a href={`${STUDIO.url}/?utm_source=tubo.you`} target="_blank" rel="noopener" className="text-muted underline-offset-4 hover:underline">
+              {STUDIO.name}
             </a>
           </p>
         </div>

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Remotion source of the app preview: its own package, not part of the site.
+    "video/**",
   ]),
 ]);
 

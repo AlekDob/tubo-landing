@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import { OpenPanelComponent } from "@openpanel/nextjs";
-import { APP_VERSION, AUTHOR, DOWNLOAD_URL, LINUX_DOWNLOAD_URL, OPENPANEL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { APP_VERSION, AUTHOR, STUDIO, DOWNLOAD_URL, LINUX_DOWNLOAD_URL, OPENPANEL, SITE_NAME, SITE_URL } from "@/lib/site";
 import { MotionProvider } from "@/components/MotionProvider";
 import { DownloadModalProvider } from "@/components/DownloadModal";
 import "./globals.css";
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: AUTHOR.name, url: AUTHOR.url }],
   creator: AUTHOR.name,
-  publisher: SITE_NAME,
+  publisher: STUDIO.name,
   applicationName: SITE_NAME,
   category: "Entertainment",
   openGraph: {
@@ -74,6 +74,7 @@ const jsonLd = {
   operatingSystem: "macOS 13 or later, Linux (x86_64)",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
+  publisher: { "@type": "Organization", name: STUDIO.name, url: STUDIO.url },
   softwareVersion: APP_VERSION,
   downloadUrl: [`${SITE_URL}${DOWNLOAD_URL}`, LINUX_DOWNLOAD_URL],
   screenshot: `${SITE_URL}${OG_IMAGE.url}`,

@@ -5,6 +5,7 @@ const NAV_LINKS = [
   // WHY: "/#features" (not "#features") so the link also works from /changelog and /support.
   { href: "/#features", label: "Features" },
   { href: "/changelog", label: "What's new" },
+  { href: "/feedback", label: "Feedback" },
 ] as const;
 
 // Server component: the "solid on scroll" effect is a CSS scroll timeline (.nav-shell).
